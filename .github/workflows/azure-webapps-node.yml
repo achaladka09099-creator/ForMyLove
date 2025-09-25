@@ -1,0 +1,250 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>With All My Love ❤️😙</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#fff0f6;
+      --card:#fff;
+      --accent:#ff9db3;
+      --muted:#f4cbd6;
+      --text:#4b2430;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Montserrat, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(circle at 10% 10%, #ffeef4 0%, #fff0f6 30%, #fff6fb 100%);
+      display:flex;align-items:center;justify-content:center;padding:24px;
+    }/* floating hearts background */
+.hearts {
+  position:fixed;left:0;top:0;right:0;bottom:0;pointer-events:none;overflow:hidden;
+}
+.heart {
+  position:absolute; width:26px; height:26px; transform:rotate(-45deg);
+  background:linear-gradient(135deg,#fff,#ffd0dd);
+  border-radius:4px 4px 0 0;
+  opacity:0.9;
+  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+  animation:rise 8s linear infinite;
+}
+.heart:before, .heart:after{
+  content:'';position:absolute;width:26px;height:26px;border-radius:50%;background:inherit;top:-13px;left:0;}
+.heart:after{left:13px}
+@keyframes rise{
+  0%{transform:translateY(0) rotate(-45deg);opacity:0}
+  10%{opacity:0.9}
+  100%{transform:translateY(-110vh) rotate(-45deg);opacity:0}
+}
+
+.card{
+  width:100%;max-width:720px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,255,255,0.95));
+  padding:32px;box-shadow: 0 12px 40px rgba(149, 37, 84, 0.12);position:relative;z-index:2;border:1px solid rgba(255,153,179,0.12);
+}
+.title{
+  font-family: 'Great Vibes', cursive; font-size:36px;margin:0;color:var(--text);display:flex;align-items:center;gap:10px;
+}
+.subtitle{margin:8px 0 20px;color:#8b4553;opacity:0.95}
+
+.quote{font-style:italic;color:#7a3b48;margin:14px 0;padding-left:8px;border-left:3px solid rgba(255,153,179,0.35)}
+
+.message{background:linear-gradient(180deg, rgba(255,245,249,0.9), rgba(255,237,243,0.9));padding:20px;border-radius:12px;color:var(--text);line-height:1.45;font-size:16px}
+
+.signature{margin-top:18px;text-align:right;color:#7a3b48;font-weight:600}
+
+.controls{display:flex;gap:10px;align-items:center;margin-top:16px}
+.btn{background:var(--accent);border:none;padding:10px 14px;border-radius:10px;color:#fff;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(255,157,179,0.18)}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid rgba(255,157,179,0.18)}
+
+.hint{font-size:13px;color:#6c3942;opacity:0.9}
+
+footer{margin-top:18px;color:#7a3b48;opacity:0.9}
+
+/* responsive */
+@media (max-width:420px){.title{font-size:28px}.card{padding:20px}}
+
+  </style>
+</head>
+<body>
+  <div class="hearts" aria-hidden="true"></div>  <div class="card" role="main">
+    <h1 class="title">With All My Love ❤️😙</h1>
+    <div class="subtitle">For the one who makes my heart smile</div><div class="quote">“Falling for you was the best thing I ever did.”</div>
+
+<div class="message" id="mainMessage">
+  I love uhh so so so much ❤️ yrrrrr<br><br>
+  And all I have to say is, khiii na lage maan kya hai ye sunaa pann, mujhe tum bta do koi to wajah do.
+</div>
+
+<div class="signature">– Yours, Divyansh ❤️</div>
+
+<div class="controls">
+  <button id="playBtn" class="btn">Play music ♥</button>
+  <button id="muteBtn" class="btn ghost">Mute</button>
+  <div class="hint">Autoplay will try to start; if blocked, tap play.</div>
+</div>
+
+<footer>Made with ❤️</footer>
+
+  </div>  <!-- audio file: place your file next to this HTML and rename to "mashup_trimmed.mp3" --><audio id="bgAudio" src="mashup_trimmed.mp3" preload="auto" playsinline></audio>
+
+  <script>
+    // Create decorative hearts (randomized)
+    (function makeHearts(){
+      const container = document.querySelector('.hearts');
+      const count = 14;
+      for(let i=0;i<count;i++){
+        const h = document.createElement('div');
+        h.className='heart';
+        const size = 14 + Math.random()*36;
+        h.style.width = size+'px'; h.style.height = size+'px';
+        h.style.left = Math.random()*100 + '%';
+        h.style.bottom = (-20 - Math.random()*50) + 'px';
+        h.style.animationDuration = (6 + Math.random()*8) + 's';
+        h.style.opacity = 0.7 + Math.random()*0.3;
+        h.style.transform = 'rotate(-45deg)';
+        container.appendChild(h);
+      }
+    })();
+
+    const audio = document.getElementById('bgAudio');
+    const playBtn = document.getElementById('playBtn');
+    const muteBtn = document.getElementById('muteBtn');
+
+    // Ensure we only play first 180 seconds (3 minutes)
+    const MAX_PLAY_MS = 180000; // 3 minutes
+    let playStartedAt = null;
+
+    function startAudio(){
+      if(!audio) return;
+      audio.currentTime = 0;
+      const p = audio.play();
+      if(p !== undefined){
+        p.then(()=>{
+          playStartedAt = Date.now();
+          // schedule pause at 3 mins
+          setTimeout(()=>{audio.pause();}, MAX_PLAY_MS);
+        }).catch((err)=>{
+          // Autoplay blocked — show hint by enabling play button text
+          console.warn('Autoplay blocked:', err);
+          playBtn.textContent = 'Tap to Play ♥';
+        });
+      }
+    }
+
+    // Try autoplay on load
+    window.addEventListener('load', ()=>{
+      // Small timeout to make sure mobile browsers register page visibility
+      setTimeout(()=>{
+        startAudio();
+      }, 250);
+    });
+
+    playBtn.addEventListener('click', ()=>{
+      if(audio.paused){
+        startAudio();
+        playBtn.textContent = 'Playing ♥';
+      } else {
+        audio.pause();
+        playBtn.textContent = 'Play music ♥';
+      }
+    });
+
+    muteBtn.addEventListener('click', ()=>{
+      audio.muted = !audio.muted;
+      muteBtn.textContent = audio.muted ? 'Unmute' : 'Mute';
+    });
+
+    // If audio plays longer than 3 minutes because of seeks, forcibly stop at 3 min
+    audio.addEventListener('timeupdate', ()=>{
+      if(audio.currentTime*1000 >= MAX_PLAY_MS){
+        audio.pause();
+      }
+    });
+
+    // Accessibility: allow keyboard to trigger play
+    playBtn.addEventListener('keyup', (e)=>{ if(e.key === 'Enter') playBtn.click(); });
+
+  </script></body>
+</html># This workflow will build and push a node.js application to an Azure Web App when a commit is pushed to your default branch.
+#
+# This workflow assumes you have already created the target Azure App Service web app.
+# For instructions see https://docs.microsoft.com/en-us/azure/app-service/quickstart-nodejs?tabs=linux&pivots=development-environment-cli
+#
+# To configure this workflow:
+#
+# 1. Download the Publish Profile for your Azure Web App. You can download this file from the Overview page of your Web App in the Azure Portal.
+#    For more information: https://docs.microsoft.com/en-us/azure/app-service/deploy-github-actions?tabs=applevel#generate-deployment-credentials
+#
+# 2. Create a secret in your repository named AZURE_WEBAPP_PUBLISH_PROFILE, paste the publish profile contents as the value of the secret.
+#    For instructions on obtaining the publish profile see: https://docs.microsoft.com/azure/app-service/deploy-github-actions#configure-the-github-secret
+#
+# 3. Change the value for the AZURE_WEBAPP_NAME. Optionally, change the AZURE_WEBAPP_PACKAGE_PATH and NODE_VERSION environment variables below.
+#
+# For more information on GitHub Actions for Azure: https://github.com/Azure/Actions
+# For more information on the Azure Web Apps Deploy action: https://github.com/Azure/webapps-deploy
+# For more samples to get started with GitHub Action workflows to deploy to Azure: https://github.com/Azure/actions-workflow-samples
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+env:
+  AZURE_WEBAPP_NAME: your-app-name    # set this to your application's name
+  AZURE_WEBAPP_PACKAGE_PATH: '.'      # set this to the path to your web app project, defaults to the repository root
+  NODE_VERSION: '20.x'                # set this to the node version to use
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: ${{ env.NODE_VERSION }}
+        cache: 'npm'
+
+    - name: npm install, build, and test
+      run: |
+        npm install
+        npm run build --if-present
+        npm run test --if-present
+
+    - name: Upload artifact for deployment job
+      uses: actions/upload-artifact@v4
+      with:
+        name: node-app
+        path: .
+
+  deploy:
+    permissions:
+      contents: none
+    runs-on: ubuntu-latest
+    needs: build
+    environment:
+      name: 'Development'
+      url: ${{ steps.deploy-to-webapp.outputs.webapp-url }}
+
+    steps:
+    - name: Download artifact from build job
+      uses: actions/download-artifact@v4
+      with:
+        name: node-app
+
+    - name: 'Deploy to Azure WebApp'
+      id: deploy-to-webapp
+      uses: azure/webapps-deploy@v2
+      with:
+        app-name: ${{ env.AZURE_WEBAPP_NAME }}
+        publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+        package: ${{ env.AZURE_WEBAPP_PACKAGE_PATH }}
